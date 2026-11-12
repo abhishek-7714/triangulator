@@ -1,0 +1,1 @@
+Every other part of this run has been approved and lives in parts/<id>/. Combine them into one coherent final deliverable in final/. Resolve any inconsistencies between parts (naming, assumptions, numbers, interfaces), remove duplication, and fill gaps at the seams. Write final/README.md explaining what the deliverable contains and how the pieces fit together.

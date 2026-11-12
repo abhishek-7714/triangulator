@@ -1,0 +1,101 @@
+{
+  "workspace": "workspace",
+  "templates_dir": "Presentation templates",
+  "max_rounds": 0,
+  "stall_rounds": 3,
+  "min_score": 8,
+  "criterion_floor": 6,
+  "draft_score": 6,
+  "deadline_reserve": 12,
+  "words_per_slide": 120,
+  "max_parallel": 3,
+  "max_parts": 5,
+  "ledger_entry_chars": 4000,
+  "ledger_excerpt_chars": 12000,
+  "agents": {
+    "planner": {
+      "label": "claude",
+      "stream": "claude",
+      "cmd": [
+        "claude",
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--allowedTools",
+        "WebSearch,WebFetch"
+      ],
+      "env": {
+        "MAX_THINKING_TOKENS": "8000"
+      },
+      "timeout": 600
+    },
+    "builder": {
+      "label": "claude",
+      "stream": "claude",
+      "cmd": [
+        "claude",
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "WebSearch,WebFetch,Bash(python3:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(wc:*),Bash(grep:*)",
+        "--add-dir",
+        "{workspace}"
+      ],
+      "env": {
+        "MAX_THINKING_TOKENS": "16000"
+      },
+      "timeout": 1800
+    },
+    "reviewer": {
+      "label": "chatgpt",
+      "stream": "codex",
+      "cmd": [
+        "codex",
+        "exec",
+        "{image_args}",
+        "--json",
+        "--sandbox",
+        "read-only",
+        "--skip-git-repo-check",
+        "-c",
+        "model_reasoning_summary=detailed",
+        "-c",
+        "model_reasoning_effort=high",
+        "-c",
+        "web_search=\"live\"",
+        "-C",
+        "{cwd}",
+        "--output-last-message",
+        "{out_file}",
+        "-"
+      ],
+      "timeout": 1200,
+      "image_args": [
+        "-i",
+        "{image}"
+      ]
+    },
+    "referee": {
+      "label": "claude",
+      "stream": "claude",
+      "cmd": [
+        "claude",
+        "-p",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--allowedTools",
+        "Read,Glob,Grep"
+      ],
+      "env": {
+        "MAX_THINKING_TOKENS": "8000"
+      },
+      "timeout": 600
+    }
+  }
+}
